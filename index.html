@@ -15,11 +15,16 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; backgro
 /* 載入畫面的 logo 跟報名頁標題同款：打字機字 Special Elite、陶土紅（Rei 2026-12-02） */
 .logo { font-family: "Special Elite", "Courier New", monospace; font-size: 30px; line-height: 1.1; letter-spacing: .12em; color: #A0523F; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
 p { font-family: "PingFang TC", sans-serif; font-size: 14px; }
+/* 一排月相小圓點（Rei 2026-12-02 選第 9 款、C 中尺寸）：新月→滿月→新月依序亮起；純 SVG＋CSS，不用另外下載 */
+.moons { display: block; margin: 16px auto 10px; }
+.dot { opacity: .25; animation: dt 2.4s linear infinite; }
+@keyframes dt { 0%, 20% { opacity: 1; } 30%, 100% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; opacity: 1; } }
 @media (prefers-color-scheme: dark) { body { background: #1C1916; color: #B3A89E; } .logo { color: #E09A84; } }
 </style>
 </head>
 <body>
-<div><div class="logo">reiiyoga</div><p id="m">載入中…</p></div>
+<div><div class="logo">reiiyoga</div><svg class="moons" width="127" height="14" viewBox="0 0 127 14" aria-hidden="true"><g class="dot" style="animation-delay:0.0s"><circle cx="7.0" cy="7" r="6" fill="#E2DACE"/><path d="M7.0 1 A6 6 0 0 1 7.0 13 A5.543 6 0 0 0 7.0 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:0.3s"><circle cx="23.2" cy="7" r="6" fill="#E2DACE"/><path d="M23.2 1 A6 6 0 0 1 23.2 13 A2.296 6 0 0 0 23.2 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:0.6s"><circle cx="39.4" cy="7" r="6" fill="#E2DACE"/><path d="M39.4 1 A6 6 0 0 1 39.4 13 A2.296 6 0 0 1 39.4 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:0.9s"><circle cx="55.6" cy="7" r="6" fill="#E2DACE"/><path d="M55.6 1 A6 6 0 0 1 55.6 13 A5.543 6 0 0 1 55.6 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:1.2s"><circle cx="71.8" cy="7" r="6" fill="#E2DACE"/><path d="M71.8 1 A6 6 0 0 0 71.8 13 A5.543 6 0 0 0 71.8 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:1.5s"><circle cx="88.0" cy="7" r="6" fill="#E2DACE"/><path d="M88.0 1 A6 6 0 0 0 88.0 13 A2.296 6 0 0 0 88.0 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:1.8s"><circle cx="104.2" cy="7" r="6" fill="#E2DACE"/><path d="M104.2 1 A6 6 0 0 0 104.2 13 A2.296 6 0 0 1 104.2 1" fill="#E7B95C"/></g><g class="dot" style="animation-delay:2.1s"><circle cx="120.4" cy="7" r="6" fill="#E2DACE"/><path d="M120.4 1 A6 6 0 0 0 120.4 13 A5.543 6 0 0 1 120.4 1" fill="#E7B95C"/></g></svg><p id="m">載入中…</p></div>
 <script>
 fetch('https://script.google.com/macros/s/AKfycbwSPdkwNJFlCI3GQXM4-awHQRKvgnpL4c8-pCXcvQ6f0DSKjdL5aVveZ4uaMJNPbvV94A/exec?api=page&t=' + Date.now())
   .then(function (r) { return r.json(); })
